@@ -71,9 +71,10 @@ exec kitty --class work ~/Code/dotfiles/tmux/init_7sage.sh
 
 workspace 2:messaging
 assign [class="Roam"] workspace 2:messaging
-assign [class="Music"] workspace 2:messaging
+assign [app_id="(?i)psysonic"] workspace 2:messaging
+assign [class="(?i)psysonic"] workspace 2:messaging
 exec roam --class "Roam"
-exec feishin --class "Music"
+exec psysonic
 
 workspace 3:personal
 assign [class="Slack"] workspace 3:personal
