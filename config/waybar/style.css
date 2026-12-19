@@ -243,6 +243,16 @@ label:focus {
     color: #1E1E2E;
 }
 
+/* Custom modules don't stretch to the bar's width in a vertical bar, so give
+   them a minimum width: bar width (146px) minus 2 * 6px horizontal padding.
+   Workaround for a Waybar 0.16.0 regression (issue #5338); remove this rule
+   once a release includes the fix:
+   https://github.com/Alexays/Waybar/pull/5346 */
+#custom-rain,
+#custom-weather {
+    min-width: 134px;
+}
+
 #custom-rain {
     background-color: #FFE45E;
     color: #1E1E2E;

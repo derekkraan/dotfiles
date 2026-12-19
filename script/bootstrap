@@ -180,6 +180,22 @@ install_nvim_config() {
   link_files $source $dest
 }
 
+install_fonts() {
+  dest="${XDG_DATA_HOME:-$HOME/.local/share}/fonts"
+  mkdir -p "$dest"
+  for source in "$DOTFILES_ROOT"/fonts/*.ttf "$DOTFILES_ROOT"/fonts/*.otf
+  do
+    [ -e "$source" ] || continue
+    ln -sf "$source" "$dest/$(basename "$source")"
+    success "linked $source to $dest"
+  done
+  if command -v fc-cache > /dev/null
+  then
+    fc-cache -f "$dest" > /dev/null
+    success "rebuilt font cache"
+  fi
+}
+
 setup_gitconfig
 install_dotfiles
 install_ssh_config
@@ -188,6 +204,7 @@ install_i3_config
 install_waybar_config
 install_swaylock_config
 install_nvim_config
+install_fonts
 setup_vim_plug
 
 # If we are on a mac, lets install and setup homebrew

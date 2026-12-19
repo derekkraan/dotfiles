@@ -206,7 +206,8 @@
         "exec": "$HOME/.config/waybar/weather.sh",
         "return-type": "json",
         "interval": 900,
-        "format": "{} {icon}",
+        "justify": "center",
+        "format": "{icon}\n<span size='6pt'> </span>\n{text}",
         "format-icons": {
             "sunny": "\udb81\udd99",
             "night-sunny": "\udb81\udd94",
