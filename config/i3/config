@@ -234,7 +234,8 @@ bindsym Control+Shift+Mod1+Right move container to workspace next, workspace nex
 # Pause everything that's playing; if nothing is, resume the most recently active player (via playerctld)
 bindsym --locked Pause exec 'playerctl -a status 2>/dev/null | grep -q Playing && playerctl -a pause || playerctl play-pause'
 bindsym Print exec "grimshot savecopy area"
-bindsym Scroll_Lock  exec "grimshot save area - | satty --actions-on-right-click 'save-to-clipboard,save-to-file,exit' --actions-on-enter 'save-to-clipboard,save-to-file,exit' --copy-command wl-copy --initial-tool brush -o '~/Pictures/Screenshots/%Y-%m-%d_%H:%M:%S.png' --filename -"
+# grimshot exits non-zero when the selection is cancelled, so satty only opens if there's an image
+bindsym Scroll_Lock  exec "f=$(mktemp --suffix=.png); grimshot save area $f && satty --actions-on-right-click 'save-to-clipboard,save-to-file,exit' --actions-on-enter 'save-to-clipboard,save-to-file,exit' --copy-command wl-copy --initial-tool brush -o '~/Pictures/Screenshots/%Y-%m-%d_%H:%M:%S.png' --filename $f; rm -f $f"
 
 # reload the configuration file
 bindsym Mod4+Shift+c reload
@@ -273,7 +274,7 @@ bindsym Mod4+r mode "resize"
 input "type:keyboard" {
   repeat_delay 250
   repeat_rate 30
-  xkb_options ctrl:nocaps
+  xkb_options ctrl:nocaps,custom:scroll_nolock
 }
 
 # Start i3bar to display a workspace bar (plus the system information i3status

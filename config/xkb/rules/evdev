@@ -1,0 +1,4 @@
+! option = symbols
+  custom:scroll_nolock = +custom(scroll_nolock)
+
+! include %S/evdev

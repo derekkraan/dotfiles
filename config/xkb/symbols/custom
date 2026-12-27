@@ -1,0 +1,9 @@
+// Scroll Lock still sends its keysym, but doesn't toggle the lock state (or the LED).
+// The no-op SetMods is deliberate: NoAction() falls back to the default lock action.
+partial modifier_keys
+xkb_symbols "scroll_nolock" {
+    replace key <SCLK> {
+        symbols[Group1] = [ Scroll_Lock ],
+        actions[Group1] = [ SetMods(modifiers=none) ]
+    };
+};
