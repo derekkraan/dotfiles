@@ -48,7 +48,7 @@ done
 # source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
 
 unset config_files
-export PATH=/usr/local/bin:$PATH
+export PATH=~/.local/bin:/usr/local/bin:$PATH
 
 # . $HOME/.asdf/asdf.sh
 
@@ -81,7 +81,7 @@ export FLYCTL_INSTALL="/home/derek/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 # eval "$(atuin init zsh)"
-eval "$(/home/derek/.local/bin/mise activate zsh)"
+eval "$(mise activate zsh)"
 
 if [ -z "$WAYLAND_DISPLAY" ] && [ -n "$XDG_VTNR" ] && [ "$XDG_VTNR" -eq 1 ] ; then
     exec sway

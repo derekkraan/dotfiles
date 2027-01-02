@@ -20,12 +20,6 @@ font pango:DejaVu Sans Mono 8
 focus_wrapping no
 focus_follows_mouse always
 
-output DP-1 scale 1
-
-gaps inner 10
-gaps horizontal 1600
-smart_gaps inverse_outer
-
 default_border normal 4
 
 client.focused          #d7005f #d7005f #ffffff #ff9e00   #d7005f
@@ -68,13 +62,14 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 
 workspace 1:work
 assign [class="work"] workspace 1:work
-exec kitty --class work ~/Code/dotfiles/tmux/init_7sage.sh
+
+# Per-machine settings (outputs, gaps, startup apps): hosts/<hostname>.conf,
+# falling back to hosts/default.conf
+include $(realpath -e ~/Code/dotfiles/config/i3/hosts/$(cat /etc/hostname).conf || realpath ~/Code/dotfiles/config/i3/hosts/default.conf)
 
 workspace 2:messaging
-assign [class="Roam"] workspace 2:messaging
 assign [app_id="(?i)psysonic"] workspace 2:messaging
 assign [class="(?i)psysonic"] workspace 2:messaging
-exec roam --class "Roam"
 exec psysonic
 
 workspace 3:personal
